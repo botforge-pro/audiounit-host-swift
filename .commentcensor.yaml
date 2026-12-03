@@ -1,0 +1,4 @@
+documentation: https://botforge-pro.github.io/audiounit-host-swift/data/documentation/audiounithost.json
+
+skip:
+  - .build/

@@ -1,0 +1,10 @@
+included:
+  - Sources
+  - Tests
+
+excluded:
+  - .build
+  - Package.swift
+
+trailing_comma:
+  mandatory_comma: true
