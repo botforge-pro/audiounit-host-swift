@@ -101,14 +101,15 @@ struct HostGesturesTests {
     #expect(host.sent(about: "a") == ["touch a 0", "value a 2", "release a 2"])
   }
 
-  @Test func aGrabKeepsTheTouchOfASettlingDrag() {
+  @Test func aGrabWhileADragSettlesBesideItsValueTakesItBackToTheValue() {
     gestures.grab("slide")
-    gestures.set("slide", to: 3)
+    gestures.set("slide", to: 5)
     let release = gestures.startRelease("slide")
     gestures.settlePressed(release)
     gestures.grab("slide")
-    complete(release)
-    #expect(host.sent == ["touch slide 0", "value slide 3", "value slide 4"])
+    gestures.finishPress(release)
+    #expect(host.values == ["slide": 5])
+    #expect(host.sent == ["touch slide 0", "value slide 5", "value slide 6", "value slide 5"])
   }
 
   @Test func aPressLeavesWhatAutomationSetAfterIt() {

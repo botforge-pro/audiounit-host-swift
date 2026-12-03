@@ -40,7 +40,10 @@ final class HostGestures<Parameter: Hashable> {
 
   func grab(_ parameter: Parameter) {
     dragged.insert(parameter)
-    if waiting.removeValue(forKey: parameter) == nil { touch(parameter) }
+    guard let held = waiting.removeValue(forKey: parameter) else { return touch(parameter) }
+    if let shown = held.shown, shown != held.sent, isHeld(parameter, at: held.sent) {
+      set(parameter, to: shown)
+    }
   }
 
   func startRelease(_ parameter: Parameter) -> Int {
