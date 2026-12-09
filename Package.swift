@@ -10,13 +10,19 @@ let package = Package(
   products: [
     .library(
       name: "AudioUnitHost",
-      targets: ["AudioUnitHost"])
+      targets: ["AudioUnitHost"]),
+    .library(
+      name: "AudioUnitHostRender",
+      targets: ["AudioUnitHostRender"]),
   ],
   dependencies: [
     .package(url: "https://github.com/swiftlang/swift-docc-plugin", from: "1.4.0")
   ],
   targets: [
-    .target(name: "AudioUnitHost"),
+    .target(name: "AudioUnitHostRender"),
+    .target(
+      name: "AudioUnitHost",
+      dependencies: ["AudioUnitHostRender"]),
     .testTarget(
       name: "AudioUnitHostTests",
       dependencies: ["AudioUnitHost"]),
