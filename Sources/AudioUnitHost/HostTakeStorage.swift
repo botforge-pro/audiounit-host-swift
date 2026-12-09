@@ -1,7 +1,7 @@
 import AudioToolbox
 @_exported import AudioUnitHostRender
 
-/// A ``HostTake`` for a renderer written in Swift: one place in memory that the render thread follows and
+/// A `HostTake` for a renderer written in Swift: one place in memory that the render thread follows and
 /// the window reads.
 ///
 /// The render thread changes the take only through ``followTheHost()``, and other threads read only its

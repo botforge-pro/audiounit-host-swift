@@ -26,7 +26,7 @@ public final class HostTakeWatch<Parameter: Hashable> {
 
   /// - Parameters:
   ///   - automation: the window's automation, which sends the presses.
-  ///   - take: the counts of a ``HostTake``, as `HostTakeStarted` and `HostTakeBars` or
+  ///   - take: the counts of a `HostTake`, as `HostTakeStarted` and `HostTakeBars` or
   ///     ``HostTakeStorage`` give them.
   ///   - shown: the parameters a take starts with.
   ///   - pressedEachBar: a stepped parameter pressed where it stands at each bar.
